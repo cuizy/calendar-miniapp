@@ -1,0 +1,434 @@
+/* ========== 全局 ========== */
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 40rpx;
+}
+
+/* ========== 头部 ========== */
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60rpx 40rpx 40rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  color: #fff;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.year-month {
+  display: flex;
+  flex-direction: column;
+}
+
+.year {
+  font-size: 28rpx;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.month {
+  font-size: 56rpx;
+  font-weight: 700;
+  margin-top: 4rpx;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.nav-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-btn:active {
+  background: rgba(255,255,255,0.35);
+  transform: scale(0.92);
+}
+
+.today-btn {
+  width: auto;
+  padding: 0 24rpx;
+  background: rgba(255,255,255,0.25);
+  font-size: 26rpx;
+}
+
+/* ========== 星期行 ========== */
+.weekday-row {
+  display: flex;
+  padding: 24rpx 20rpx 0;
+  background: #fff;
+  margin: 0 20rpx;
+  border-radius: 20rpx 20rpx 0 0;
+  margin-top: -10rpx;
+}
+
+.weekday {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+  padding: 12rpx 0;
+}
+
+.weekend {
+  color: #e74c3c;
+}
+
+/* ========== 日历网格 ========== */
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 0 20rpx 20rpx;
+  margin: 0 20rpx;
+  border-radius: 0 0 20rpx 20rpx;
+}
+
+.day-cell {
+  width: calc(100% / 7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8rpx 0;
+  position: relative;
+}
+
+.day-content {
+  width: 72rpx;
+  height: 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  transition: all 0.15s;
+}
+
+.day-num {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.other-month .day-num {
+  color: #ccc;
+}
+
+.today .day-content {
+  background: #667eea;
+}
+
+.today .today-text {
+  color: #fff;
+  font-weight: 700;
+}
+
+.selected .day-content {
+  background: #eef1ff;
+  border: 2rpx solid #667eea;
+}
+
+.selected .selected-text {
+  color: #667eea;
+  font-weight: 700;
+}
+
+.dot-container {
+  height: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #667eea;
+}
+
+.today .dot {
+  background: #fff;
+}
+
+/* ========== 分割线 ========== */
+.divider {
+  height: 16rpx;
+  margin: 24rpx 40rpx;
+  background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+}
+
+/* ========== 详情区域 ========== */
+.detail-section {
+  background: #fff;
+  margin: 0 20rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  min-height: 200rpx;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.detail-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.add-note-btn {
+  padding: 10rpx 24rpx;
+  background: #667eea;
+  color: #fff;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.add-note-btn:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+.empty-state {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #bbb;
+}
+
+/* ========== 笔记列表 ========== */
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 16rpx;
+  background: #f8f9ff;
+  border-radius: 14rpx;
+  transition: all 0.2s;
+}
+
+.note-item.done .note-text {
+  text-decoration: line-through;
+  color: #bbb;
+}
+
+.note-left {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  gap: 16rpx;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #fff;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.checkbox.checked {
+  background: #27ae60;
+  border-color: #27ae60;
+}
+
+.note-text-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.note-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.note-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.note-delete {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.note-delete:active {
+  color: #e74c3c;
+}
+
+/* ========== 弹窗 ========== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.modal-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+}
+
+.modal.show {
+  transform: translateY(0);
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.modal-close {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.modal-body {
+  margin-bottom: 32rpx;
+}
+
+.note-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  background: #f5f6fa;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 0 8rpx;
+}
+
+.time-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.time-picker {
+  padding: 12rpx 24rpx;
+  background: #f5f6fa;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.time-picker .placeholder {
+  color: #bbb;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.modal-btn.cancel {
+  background: #f5f6fa;
+  color: #666;
+}
+
+.modal-btn.confirm {
+  background: #667eea;
+  color: #fff;
+}
+
+.modal-btn.confirm.disabled {
+  background: #ccc;
+  pointer-events: none;
+}

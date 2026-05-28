@@ -1,0 +1,120 @@
+<view class="page">
+  <!-- 头部：年月 & 导航 -->
+  <view class="header">
+    <view class="header-top">
+      <view class="year-month">
+        <text class="year">{{year}}</text>
+        <text class="month">{{month}} 月</text>
+      </view>
+      <view class="nav-buttons">
+        <view class="nav-btn" bindtap="prevMonth">
+          <text><</text>
+        </view>
+        <view class="nav-btn today-btn" bindtap="goToday">
+          <text>今天</text>
+        </view>
+        <view class="nav-btn" bindtap="nextMonth">
+          <text>></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 星期行 -->
+  <view class="weekday-row">
+    <view class="weekday" wx:for="{{weekdays}}" wx:key="index" data-index="{{index}}">
+      <text class="{{index === 0 || index === 6 ? 'weekend' : ''}}">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 日期网格 -->
+  <view class="calendar-grid">
+    <view
+      class="day-cell {{item.isOtherMonth ? 'other-month' : ''}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}}"
+      wx:for="{{days}}"
+      wx:key="index"
+      data-date="{{item.dateStr}}"
+      bindtap="onDayTap"
+    >
+      <view class="day-content">
+        <text class="day-num {{item.isToday ? 'today-text' : ''}} {{item.isSelected ? 'selected-text' : ''}}">{{item.day}}</text>
+        <view class="dot-container">
+          <view wx:if="{{item.hasNote}}" class="dot"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分割线 -->
+  <view class="divider"></view>
+
+  <!-- 选中日期的详情 -->
+  <view class="detail-section">
+    <view class="detail-header">
+      <text class="detail-title">{{selectedDateLabel}}</text>
+      <view class="add-note-btn" bindtap="showAddNote">
+        <text>+ 添加</text>
+      </view>
+    </view>
+
+    <view wx:if="{{currentNotes.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无记录，点击「+ 添加」</text>
+    </view>
+
+    <view wx:if="{{currentNotes.length > 0}}" class="note-list">
+      <view
+        class="note-item {{item.done ? 'done' : ''}}"
+        wx:for="{{currentNotes}}"
+        wx:key="index"
+        data-index="{{index}}"
+      >
+        <view class="note-left">
+          <view class="checkbox {{item.done ? 'checked' : ''}}" bindtap="toggleDone" data-index="{{index}}">
+            <text wx:if="{{item.done}}">✓</text>
+          </view>
+          <view class="note-text-area">
+            <text class="note-text">{{item.text}}</text>
+            <text wx:if="{{item.time}}" class="note-time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="note-delete" bindtap="deleteNote" data-index="{{index}}">
+          <text>✕</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加笔记弹窗 -->
+  <view class="modal-mask {{showModal ? 'show' : ''}}" bindtap="hideModal"></view>
+  <view class="modal {{showModal ? 'show' : ''}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">添加记录</text>
+        <view class="modal-close" bindtap="hideModal">✕</view>
+      </view>
+      <view class="modal-body">
+        <textarea
+          class="note-input"
+          placeholder="写点什么呢…"
+          value="{{noteText}}"
+          bindinput="onNoteInput"
+          maxlength="500"
+          auto-height
+        />
+        <view class="time-row">
+          <text class="time-label">时间</text>
+          <picker mode="time" value="{{noteTime}}" bindchange="onTimeChange">
+            <view class="time-picker">
+              <text wx:if="{{noteTime}}">{{noteTime}}</text>
+              <text wx:else class="placeholder">选择时间（可选）</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel" bindtap="hideModal">取消</view>
+        <view class="modal-btn confirm {{noteText.trim() ? '' : 'disabled'}}" bindtap="confirmAdd">保存</view>
+      </view>
+    </view>
+  </view>
+</view>
